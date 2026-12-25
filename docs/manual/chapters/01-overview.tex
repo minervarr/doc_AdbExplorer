@@ -1,0 +1,9 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview}\label{ch:overview}
+adbnav is a small file browser for the terminal. It shows the files of an Android phone that is connected to the computer and lets the user copy any file or folder to the computer with one key. It is a single Python script (\texttt{adbnav}, 139 lines) that talks to the phone through the Android Debug Bridge \parencite{androidadb} and draws its screen with the standard \texttt{curses} library \parencite{pythoncurses}. It has no other dependencies.
+
+\section{What It Does}
+The program starts in \texttt{/sdcard}, the shared storage of the phone. It lists folders first, then files, with human-readable sizes and dates. The user moves through the folders with the arrow keys and copies the highlighted item to \texttt{\textasciitilde/adb\_pulled} on the computer.
+
+\section{What It Does Not Do}
+adbnav only reads from the phone. It never uploads, deletes, renames, or edits anything on the device. It does not open files; it copies them. It works on one phone at a time.

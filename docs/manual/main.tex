@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{adbnav Manual}
+\author{The adbExplorer Project}
+\affiliation{minervarr}
+\documenttype{Software Manual}
+\submissionnote{Initial documentation release}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+adbnav is a one-file terminal browser for the storage of an Android phone connected through the Android Debug Bridge. It lists folders and files, shows sizes and dates, and copies the highlighted item to a folder on the computer with a single key. This manual explains what the tool needs, how to use it step by step without technical background, how the script is organized, and how it is checked and packaged.
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-usage}
+\include{chapters/03-architecture}
+\include{chapters/04-reference}
+\include{chapters/05-development}
+\include{chapters/06-changelog}
+
+\printreferences
+\end{document}

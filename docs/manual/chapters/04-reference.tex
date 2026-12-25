@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Reference}\label{ch:reference}
+\section{Command Line}
+\begin{verbatim}
+adbnav
+\end{verbatim}
+The program takes no arguments.
+
+\section{Environment}
+\begin{description}
+  \item[\texttt{ANDROID\_SERIAL}] Serial number of the phone to use. Also understood by \texttt{adb} itself.
+\end{description}
+
+\section{Constants}
+\begin{description}
+  \item[\texttt{START}] First folder shown, \texttt{/sdcard}.
+  \item[\texttt{DEST}] Destination of copies, \texttt{\textasciitilde/adb\_pulled}.
+\end{description}
+
+\section{Exit Status}
+The program exits with 0 after \texttt{q}, and with a message and non-zero status when no phone is found.

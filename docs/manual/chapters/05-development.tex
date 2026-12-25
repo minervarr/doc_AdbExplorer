@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:development}
+There is nothing to build; the file \texttt{adbnav} is run directly by Python 3. Check that it compiles with
+\begin{verbatim}
+python -m py_compile adbnav
+\end{verbatim}
+The repository has no automated tests, because every function depends on a real phone or a terminal. To test by hand, connect a phone, start the program, open a folder with a few files, press \texttt{p} on a small file, and confirm that it appears in \texttt{\textasciitilde/adb\_pulled}.
+
+\section{Package}
+\texttt{packaging/arch/PKGBUILD} builds a package that installs the script as \texttt{/usr/bin/adbnav}. From the repository folder run \texttt{makepkg -f} in \texttt{packaging/arch} and install the resulting \texttt{.pkg.tar.zst} with the usual graphical package installer or \texttt{pacman -U}.
+
+\section{Ideas Not Implemented}
+Pushing files to the phone, deleting, and a choice of device when several are connected are not present.

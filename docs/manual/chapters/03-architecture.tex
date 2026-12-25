@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:architecture}
+The script has five functions and one global.
+
+\begin{description}
+  \item[\texttt{pick\_device()}] Returns the serial from \texttt{ANDROID\_SERIAL}, or the first entry of \texttt{adb devices} whose state is \texttt{device}; exits when there is none.
+  \item[\texttt{adb(*args)}] Runs \texttt{adb -s SERIAL ...} and returns the finished process with captured output. \texttt{SERIAL} is the module-level global set in the entry point.
+  \item[\texttt{human(n)}] Formats a byte count (\texttt{B}, \texttt{K}, \texttt{M}, \texttt{G}, \texttt{T}).
+  \item[\texttt{listdir(path)}] Runs \texttt{ls -lAp} on the phone, with the path quoted by \texttt{shlex.quote}, and parses each line into \texttt{(name, is\_dir, size, date)}. Directories sort first, then names case-insensitively. It returns \texttt{(None, error\_lines)} when the listing fails.
+  \item[\texttt{main(scr)}] The event loop run by \texttt{curses.wrapper}: draw, read a key, update state.
+\end{description}
+
+\section{State}
+The loop keeps the current path, the selected row, the first visible row, the status message, the item list, and a dictionary \texttt{history} that remembers the selected row for each folder that was left, so going up restores the position.
+
+\section{Design Choices}
+Listing uses the phone's own \texttt{ls} instead of \texttt{adb ls} so that dates and symbolic links are available; a symbolic link to a folder is shown as a folder. The program parses the output by splitting each line into eight fields, which assumes the Android \texttt{toybox} format. Colors are cyan for folders and black on white for the selection.

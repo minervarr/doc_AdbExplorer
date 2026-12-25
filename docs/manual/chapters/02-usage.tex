@@ -1,0 +1,40 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Using adbnav}\label{ch:usage}
+\section{Before You Start}
+\begin{enumerate}
+  \item Install the Android platform tools so that the command \texttt{adb} exists. On Arch Linux the package is \texttt{android-tools}.
+  \item On the phone, turn on Developer options and USB debugging, connect the cable, and accept the question ``Allow USB debugging?'' on the phone screen.
+  \item Check that the phone is visible: run \texttt{adb devices}; the phone must be listed as \texttt{device}, not \texttt{unauthorized}.
+\end{enumerate}
+Wireless debugging also works, because adbnav uses whatever \texttt{adb devices} reports.
+
+\section{Starting}
+\begin{verbatim}
+./adbnav
+\end{verbatim}
+If the package for the program is installed, the command is simply \texttt{adbnav}. When no phone is connected the program stops with the message ``No phone found''. When several phones are connected it uses the first one; to choose another, set the serial number first:
+\begin{verbatim}
+ANDROID_SERIAL=R58M12345AB adbnav
+\end{verbatim}
+
+\section{Keys}
+\begin{description}
+  \item[Up, Down, \texttt{k}, \texttt{j}] Move the highlight.
+  \item[Page Up, Page Down] Move one screen.
+  \item[Home, End] Jump to the first or last item.
+  \item[Enter, Right, \texttt{l}] Open the highlighted folder.
+  \item[Backspace, Left, \texttt{h}] Go to the parent folder; the highlight returns to where it was.
+  \item[\texttt{p}] Pull (copy) the highlighted file or folder to \texttt{\textasciitilde/adb\_pulled}. The bottom line reports the result.
+  \item[\texttt{g}] Go to a typed path, for example \texttt{/sdcard/DCIM/Camera}. If the path cannot be opened the message ``cannot open that path'' is shown and nothing changes.
+  \item[\texttt{q}, Esc] Quit.
+\end{description}
+
+\section{Where the Copies Go}
+Every copy lands in the folder \texttt{adb\_pulled} inside the home folder; the folder is created on the first copy. A copy of a folder includes everything inside it. Files with the same name are overwritten by \texttt{adb pull}.
+
+\section{When Something Goes Wrong}
+\begin{description}
+  \item[``No phone found''] The cable, the USB debugging switch, or the authorization question on the phone is the usual cause.
+  \item[A folder shows an error line instead of files] The phone refused access (``Permission denied''). Folders such as \texttt{/sdcard/Android/data} are protected on recent Android versions.
+  \item[``failed: \ldots''] The last 80 characters of the error from \texttt{adb pull} are shown.
+\end{description}
